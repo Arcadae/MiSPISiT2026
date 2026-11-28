@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<h1>Вставка #<%= insert.id %></h1>
+
+<dl class="card">
+  <dt>Начало</dt><dd><%= insert.start_time %> с</dd>
+  <dt>Длительность</dt><dd><%= insert.duration %> с</dd>
+  <dt>Конец</dt><dd><%= (insert.start_time + insert.duration).toFixed(1) %> с</dd>
+  <dt>Рекламный файл</dt><dd><%= insert.ad_file %></dd>
+  <dt>Переход</dt><dd><%= insert.transition %></dd>
+  <dt>Статус</dt><dd><%= insert.status %></dd>
+</dl>
+
+<p><a href="/inserts">← К списку вставок</a></p>
+<%- include('../partials/footer') %>
