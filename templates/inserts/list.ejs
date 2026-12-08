@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<h1>Список рекламных вставок</h1>
+<p><a class="btn" href="/inserts/new">+ Добавить вставку</a></p>
+
+<% if (inserts.length === 0) { %>
+  <p>Пока нет ни одной вставки. <a href="/inserts/new">Создайте первую</a>.</p>
+<% } else { %>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Начало, с</th>
+      <th>Длительность, с</th>
+      <th>Рекламный файл</th>
+      <th>Переход</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  <% inserts.forEach(function(i) { %>
+    <tr>
+      <td><%= i.id %></td>
+      <td><%= i.start_time %></td>
+      <td><%= i.duration %></td>
+      <td><%= i.ad_file %></td>
+      <td><%= i.transition %></td>
+      <td><a href="/inserts/<%= i.id %>">Открыть</a></td>
+    </tr>
+  <% }); %>
+  </tbody>
+</table>
+<% } %>
+<%- include('../partials/footer') %>

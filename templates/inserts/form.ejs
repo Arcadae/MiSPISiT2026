@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<h1>Создать рекламную вставку</h1>
+
+<form method="post" action="/inserts" class="form">
+  <label>Время начала, с (start_time):
+    <input type="number" name="start_time" step="0.1" required>
+  </label>
+  <label>Длительность, с (duration):
+    <input type="number" name="duration" step="0.1" required>
+  </label>
+  <label>Рекламный файл (ad_file):
+    <input type="text" name="ad_file" placeholder="ad_001.mp4" required>
+  </label>
+  <label>Тип перехода (transition):
+    <select name="transition">
+      <option value="cut">cut</option>
+      <option value="crossfade">crossfade</option>
+    </select>
+  </label>
+  <button type="submit">Создать</button>
+</form>
+
+<p><a href="/inserts">← К списку вставок</a></p>
+<%- include('../partials/footer') %>
