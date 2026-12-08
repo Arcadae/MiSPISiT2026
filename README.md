@@ -1,17 +1,9 @@
-# Автоматизация процессов вставки рекламных блоков в видеоконтент
+Репозиторий: https://github.com/Arcadae/MiSPISiT2026
+Ветка: lab3
+Pull Request: https://github.com/Arcadae/MiSPISiT2026/pull/3
+Образ: igrauerstein/mispisit-lab1:0.0.3
+Страница образа: https://hub.docker.com/r/igrauerstein/mispisit-lab1
 
-**Лабораторная работа №1**
-**Тема:** Выбор технологической платформы и первая страница проекта.
-**Стек технологий:** Vite + React + TypeScript.
-
-## Описание
-Первая страница (визитка) проекта, упакованная в Docker-контейнер. 
-Страница содержит название программного продукта, его описание, актуальную версию (0.0.1) и статус разработки.
-
-## Запуск
-
-Для того чтобы открыть страницу, выполните две команды в терминале:
-
-```bash
-docker pull igrauerstein/mispisit-lab1:0.0.1
-docker run --rm -p 8080:8080 igrauerstein/mispisit-lab1:0.0.1
+git clone -b lab3 https://github.com/Arcadae/MiSPISiT2026
+cd MiSPISiT2026
+docker compose up -d
