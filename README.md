@@ -1,17 +1,9 @@
-# Автоматизация процессов вставки рекламных блоков в видеоконтент
+Репозиторий: https://github.com/Arcadae/MiSPISiT2026
+Ветка: lab3
+Pull Request: https://github.com/Arcadae/MiSPISiT2026/pull/3
+Образ: igrauerstein/mispisit-lab1:0.0.3
+Страница образа: https://hub.docker.com/r/igrauerstein/mispisit-lab1
 
-**Лабораторная работа №2**
-**Тема:** Три главные функции и страницы проекта.
-**Стек технологий:** Node.js + Express + EJS (отказ от React в пользу серверного рендеринга согласно заданию).
-
-## Описание
-Проект реализует три основные функции информационной системы:
-1. Создание рекламной вставки.
-2. Просмотр списка вставок и карточки записи.
-3. Ошибочный сценарий (отказ при вводе некорректного таймкода).
-
-## Запуск
-
-```bash
-docker pull igrauerstein/mispisit-lab1:0.0.2
-docker run --rm -p 8080:8080 igrauerstein/mispisit-lab1:0.0.2
+git clone -b lab3 https://github.com/Arcadae/MiSPISiT2026
+cd MiSPISiT2026
+docker compose up -d
