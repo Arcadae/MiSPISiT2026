@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "start_time": 15,
+    "duration": 10,
+    "ad_file": "ad_001.mp4",
+    "transition": "crossfade",
+    "status": "ready"
+  },
+  {
+    "id": 2,
+    "start_time": 120,
+    "duration": 15,
+    "ad_file": "ad_002.mp4",
+    "transition": "cut",
+    "status": "ready"
+  }
+]
