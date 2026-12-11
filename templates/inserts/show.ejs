@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h3 class="mb-0">Карточка вставки #<%= insert.id %></h3>
+      </div>
+      <div class="card-body">
+        <table class="table table-bordered">
+          <tr><th class="w-50">Время начала</th><td><%= insert.start_time %> с</td></tr>
+          <tr><th>Длительность</th><td><%= insert.duration %> с</td></tr>
+          <tr><th>Время окончания</th><td><%= (Number(insert.start_time) + Number(insert.duration)).toFixed(1) %> с</td></tr>
+          <tr><th>Рекламный файл</th><td><%= insert.ad_file %></td></tr>
+          <tr><th>Комментарий</th><td><%= insert.comment || '—' %></td></tr>
+          <tr><th>Тип перехода</th><td><%= insert.transition %></td></tr>
+          <tr><th>Статус</th><td><span class="badge bg-success"><%= insert.status %></span></td></tr>
+        </table>
+      </div>
+      <div class="card-footer bg-white text-center">
+        <a href="/inserts" class="text-decoration-none">← Вернуться к списку</a>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>
