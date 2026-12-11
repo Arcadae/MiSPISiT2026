@@ -8,8 +8,10 @@ RUN npm config set registry https://registry.npmmirror.com \
 
 COPY server.js ./
 COPY templates ./templates
-COPY data ./data
 COPY public ./public
+COPY migrations ./migrations
 
 EXPOSE 8080
-CMD ["node", "server.js"]
+
+# Применяем миграции, затем запускаем приложение
+CMD ["sh", "-c", "npx node-pg-migrate up && node server.js"]
