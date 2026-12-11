@@ -2,7 +2,7 @@ name: mispisit-morozov
 
 services:
   app:
-    image: igrauerstein/mispisit-lab1:0.0.4
+    image: igrauerstein/mispisit-lab1:0.0.5
     ports:
       - "8080:8080"
     environment:
