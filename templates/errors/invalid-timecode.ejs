@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<div class="alert alert-danger shadow-sm">
+  <h4 class="alert-heading">Отказ: недопустимый таймкод</h4>
+  <%
+    let msg = 'Система не приняла вставку: проверьте параметры.';
+    if (reason === 'start_time_negative') msg = 'Время начала вставки не может быть отрицательным.';
+    else if (reason === 'duration_invalid') msg = 'Длительность должна быть положительным числом.';
+    else if (reason === 'ad_file_empty') msg = 'Не указан рекламный файл.';
+    else if (reason === 'overlap') msg = 'Интервал вставки пересекается с уже существующей вставкой.';
+    else if (reason === 'demo') msg = 'Демонстрация: попытка создать вставку с отрицательным временем начала отклонена.';
+  %>
+  <p class="fs-5 mb-4"><%= msg %></p>
+  <hr>
+  <a href="/inserts/new" class="btn btn-outline-danger">← Вернуться к форме</a>
+</div>
+<%- include('../partials/footer') %>

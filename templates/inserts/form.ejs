@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h3 class="mb-0">Создать рекламную вставку</h3>
+      </div>
+      <div class="card-body">
+        <form method="post" action="/inserts">
+          <div class="mb-3">
+            <label class="form-label">Время начала, с (start_time):</label>
+            <input type="number" name="start_time" class="form-control" min="0" step="0.1" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Длительность, с (duration):</label>
+            <input type="number" name="duration" class="form-control" min="0.1" step="0.1" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Рекламный файл (ad_file):</label>
+            <input type="text" name="ad_file" class="form-control" placeholder="ad_001.mp4" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Тип перехода (transition):</label>
+            <select name="transition" class="form-select">
+              <option value="cut">cut (резкий)</option>
+              <option value="crossfade">crossfade (плавный)</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Комментарий (comment):</label>
+            <textarea name="comment" class="form-control" rows="2" placeholder="Необязательный комментарий..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Создать запись</button>
+        </form>
+      </div>
+      <div class="card-footer bg-white text-center">
+        <a href="/inserts" class="text-decoration-none">← Вернуться к списку</a>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>
