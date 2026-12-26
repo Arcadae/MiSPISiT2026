@@ -74,6 +74,19 @@ app.get('/inserts/:id', async (req, res) => {
   res.render('inserts/show', { insert: result.rows[0] });
 });
 
+app.post('/inserts/:id/tested', async (req, res) => {
+  const id = req.params.id;
+  await pool.query("UPDATE inserts SET status = 'tested' WHERE id = $1", [id]);
+
+  // Фиксируем событие (ЛР5)
+  await pool.query(
+    'INSERT INTO events (action_type, record_id) VALUES ($1, $2)',
+    ['MARK_TESTED', id]
+  );
+
+  res.redirect(`/inserts/${id}`);
+});
+
 // ---------- События (ЛР5) ----------
 app.get('/events', async (req, res) => {
   const result = await pool.query(`

@@ -15,6 +15,15 @@
           <tr><th>Тип перехода</th><td><%= insert.transition %></td></tr>
           <tr><th>Статус</th><td><span class="badge bg-success"><%= insert.status %></span></td></tr>
         </table>
+        <% if (insert.status === 'ready') { %>
+          <form method="POST" action="/inserts/<%= insert.id %>/tested" class="mt-3">
+            <button type="submit" class="btn btn-success w-100">Принять вставку (Отметить как проверенную)</button>
+          </form>
+        <% } else { %>
+          <div class="alert alert-success mt-3 mb-0 text-center">
+            ✓ Вставка успешно проверена и принята в работу
+          </div>
+        <% } %>
       </div>
       <div class="card-footer bg-white text-center">
         <a href="/inserts" class="text-decoration-none">← Вернуться к списку</a>
